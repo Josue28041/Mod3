@@ -1,0 +1,12 @@
+<ActionBar title="Favoritos"></ActionBar>
+
+<StackLayout class="p-16">
+  <ListView [items]="favorites$ | async">
+    <ng-template let-item="item">
+      <GridLayout columns="*, auto" class="p-12 border-b">
+        <Label col="0" [text]="item.title"></Label>
+        <Button col="1" text="Leer ahora" (tap)="readNow(item)"></Button>
+      </GridLayout>
+    </ng-template>
+  </ListView>
+</StackLayout>

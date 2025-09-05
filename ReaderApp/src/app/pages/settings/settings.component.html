@@ -1,0 +1,13 @@
+<ActionBar title="Settings"></ActionBar>
+
+<StackLayout class="p-16">
+  <Label text="Nombre de usuario (persistente)"></Label>
+  <TextField [(ngModel)]="username" hint="Tu nombre"></TextField>
+
+  <Label class="mt-16" text="URL del API (Ngrok o localhost)"></Label>
+  <TextField [(ngModel)]="apiUrl" hint="https://xxxx.ngrok.io"></TextField>
+
+  <Button class="mt-16" text="Guardar" (tap)="save()"></Button>
+
+  <Label class="mt-16" [text]="'Actual: ' + apiUrl"></Label>
+</StackLayout>

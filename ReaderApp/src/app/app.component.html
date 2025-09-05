@@ -1,0 +1,11 @@
+<GridLayout rows="auto, *">
+  <ActionBar title="ReaderApp"></ActionBar>
+  <GridLayout row="1" rows="*, auto">
+    <page-router-outlet row="0"></page-router-outlet>
+    <GridLayout row="1" columns="*,*,*" class="p-8 border-t">
+      <Button col="0" text="Inicio" [nsRouterLink]="['/']"></Button>
+      <Button col="1" text="Favoritos" [nsRouterLink]="['/favoritos']"></Button>
+      <Button col="2" text="Settings" [nsRouterLink]="['/settings']"></Button>
+    </GridLayout>
+  </GridLayout>
+</GridLayout>

@@ -1,0 +1,30 @@
+<ActionBar title="Inicio"></ActionBar>
+
+<StackLayout class="p-16">
+  <StackLayout orientation="horizontal" class="mb-12">
+    <TextField [(ngModel)]="query" hint="Buscar..." class="flex-1"></TextField>
+    <Button text="Buscar" (tap)="onSearch()" class="ml-8"></Button>
+  </StackLayout>
+
+  <Label text="Resultados" class="h2 mb-8"></Label>
+
+  <ListView [items]="results">
+    <ng-template let-item="item">
+      <GridLayout columns="*, auto, auto" class="p-12 border-b">
+        <StackLayout col="0">
+          <Label [text]="item.title" class="font-bold"></Label>
+          <Label [text]="'Autor: ' + item.author"></Label>
+        </StackLayout>
+        <Button col="1" text="★" (tap)="toggleFav(item)" class="ml-8"></Button>
+        <Button col="2" text="Leer ahora" (tap)="readNow(item)" class="ml-8"></Button>
+      </GridLayout>
+    </ng-template>
+  </ListView>
+
+  <Label text="Ahora leyendo" class="h2 mt-16 mb-8"></Label>
+  <ListView [items]="nowReading$ | async">
+    <ng-template let-i="item">
+      <Label [text]="i.title" class="p-8"></Label>
+    </ng-template>
+  </ListView>
+</StackLayout>
